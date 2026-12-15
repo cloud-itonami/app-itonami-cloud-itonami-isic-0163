@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-0163
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.postharvestcropactivities.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-0163")
+  (:iri-base "https://itonami.cloud/ns/post-harvest-crop-activities#")
+
+  (class :post-harvest-crop-activities/CropLot
+    (:extends [:kotoba/Resource])
+    (:implements [:post-harvest-crop-activities/DomainGovernedArtifact])
+    (:primary-key :post-harvest-crop-activities/entityId)
+    (:required [:post-harvest-crop-activities/entityId :post-harvest-crop-activities/cropType :post-harvest-crop-activities/originFieldId :post-harvest-crop-activities/intakeWeightKg :post-harvest-crop-activities/moisturePercent :post-harvest-crop-activities/intakeTimestamp :post-harvest-crop-activities/currentPhase])
+    (:invariant "No action may proceed without Governor approval; equipment control authority is permanently denied to this actor.")
+    (:meaning "Independent enforcement authority that validates all state transitions against closed-op allowlists, batch-registration gates, moisture-defe"))
+
+  (class :post-harvest-crop-activities/ProcessingBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:post-harvest-crop-activities/DomainGovernedArtifact])
+    (:primary-key :post-harvest-crop-activities/entityId)
+    (:required [:post-harvest-crop-activities/entityId :post-harvest-crop-activities/batchNumber :post-harvest-crop-activities/processingPhase :post-harvest-crop-activities/equipmentId :post-harvest-crop-activities/operatorStaffId :post-harvest-crop-activities/startedAt :post-harvest-crop-activities/completedAt])
+    (:invariant "Advisor output is proposal-only and never directly mutates ontology state.")
+    (:meaning "Sealed LLM advisor that proposes workflow actions but holds no execution authority; all proposals are subject to Governor enforcement."))
+
+  (class :post-harvest-crop-activities/FacilityEquipment
+    (:extends [:kotoba/Resource])
+    (:implements [:post-harvest-crop-activities/DomainGovernedArtifact])
+    (:primary-key :post-harvest-crop-activities/entityId)
+    (:required [:post-harvest-crop-activities/entityId :post-harvest-crop-activities/equipmentType :post-harvest-crop-activities/facilityZone :post-harvest-crop-activities/lastMaintenanceDate :post-harvest-crop-activities/nextScheduledMaintenance :post-harvest-crop-activities/operationalStatus :post-harvest-crop-activities/calibrationValid])
+    (:invariant "Ledger entries are never modified or deleted once appended; entries are ordered by recordedAt timestamp.")
+    (:meaning "Immutable, append-only record of all governance decisions, actions, and state transitions for full traceability."))
+
+  (class :post-harvest-crop-activities/QualityConcern
+    (:extends [:kotoba/Resource])
+    (:implements [:post-harvest-crop-activities/DomainGovernedArtifact])
+    (:primary-key :post-harvest-crop-activities/entityId)
+    (:required [:post-harvest-crop-activities/entityId :post-harvest-crop-activities/concernType :post-harvest-crop-activities/severityLevel :post-harvest-crop-activities/detectedAt :post-harvest-crop-activities/resolvedAt :post-harvest-crop-activities/isResolved :post-harvest-crop-activities/affectedLotCount])
+    (:invariant "A batch cannot be completed if moisturePercent exceeds the crop-type maximum or defectRatePercent exceeds the quality standard.")
+    (:meaning "Hard gate that blocks processing batch completion when moisture content or defect rate exceeds acceptable thresholds."))
+
+  (class :post-harvest-crop-activities/ShipmentOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:post-harvest-crop-activities/DomainGovernedArtifact])
+    (:primary-key :post-harvest-crop-activities/entityId)
+    (:required [:post-harvest-crop-activities/entityId :post-harvest-crop-activities/destinationMarket :post-harvest-crop-activities/totalWeightKg :post-harvest-crop-activities/carrierName :post-harvest-crop-activities/dispatchedAt :post-harvest-crop-activities/deliveredAt :post-harvest-crop-activities/coldChainRequired])
+    (:invariant "Any crop lot with requiresColdStorage=true must have coldChainRequired=true on its associated ShipmentOrder.")
+    (:meaning "Hard gate ensuring that crop lots requiring refrigeration maintain cold-chain continuity through processing and shipment."))
+
+  (class :post-harvest-crop-activities/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:post-harvest-crop-activities/DomainGovernedArtifact])
+    (:primary-key :post-harvest-crop-activities/entityId)
+    (:required [:post-harvest-crop-activities/entityId :post-harvest-crop-activities/actionType :post-harvest-crop-activities/actorIdentity :post-harvest-crop-activities/recordedAt :post-harvest-crop-activities/governorApproved :post-harvest-crop-activities/governanceReason])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An append-only immutable record of governance decisions, actions, and state transitions in the post-harvest coordination pipeline."))
+
+  (relation :post-harvest-crop-activities/cropLotHasProcessingBatch
+    (:from :post-harvest-crop-activities/CropLot)
+    (:to :post-harvest-crop-activities/ProcessingBatch)
+    (:foreign-key :post-harvest-crop-activities/entityId))
+
+  (relation :post-harvest-crop-activities/processingBatchUsesEquipment
+    (:from :post-harvest-crop-activities/ProcessingBatch)
+    (:to :post-harvest-crop-activities/FacilityEquipment)
+    (:foreign-key :post-harvest-crop-activities/entityId))
+
+  (relation :post-harvest-crop-activities/cropLotHasQualityConcern
+    (:from :post-harvest-crop-activities/CropLot)
+    (:to :post-harvest-crop-activities/QualityConcern)
+    (:foreign-key :post-harvest-crop-activities/entityId))
+
+  (relation :post-harvest-crop-activities/cropLotHasShipmentOrder
+    (:from :post-harvest-crop-activities/CropLot)
+    (:to :post-harvest-crop-activities/ShipmentOrder)
+    (:foreign-key :post-harvest-crop-activities/entityId))
+
+  (relation :post-harvest-crop-activities/auditLedgerEntryReferencesEntity
+    (:from :post-harvest-crop-activities/AuditLedgerEntry)
+    (:to :post-harvest-crop-activities/CropLot)
+    (:foreign-key :post-harvest-crop-activities/entityId))
+
+  (action :post-harvest-crop-activities/register-crop-lot-intake
+    (:target :post-harvest-crop-activities/CropLot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new crop lot at facility intake, validating moisture content and assigning a processing phase. Governor enforces batch-registration gate before acceptance."))
+
+  (action :post-harvest-crop-activities/escalate-quality-concern
+    (:target :post-harvest-crop-activities/QualityConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a quality concern record when defect rate, pest infestation, or pesticide-residue exceedance is detected. Triggers Governor hard-gate review for unresolved quality flags."))
+
+  (action :post-harvest-crop-activities/schedule-equipment-maintenance
+    (:target :post-harvest-crop-activities/FacilityEquipment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Schedules or updates maintenance for a piece of facility equipment. Does not control equipment operation — scheduling only."))
+
+  (action :post-harvest-crop-activities/approve-shipment-dispatch
+    (:target :post-harvest-crop-activities/ShipmentOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approves a shipment order for dispatch to the primary market. Governor validates cold-chain requirements and quality clearance before approval."))
+
+  (action :post-harvest-crop-activities/complete-processing-batch
+    (:target :post-harvest-crop-activities/ProcessingBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a processing batch as completed, recording final defect rate and evidence checklist status. Governor enforces moisture-defect and foreign-matter hard gates."))
+
+)
