@@ -8,20 +8,20 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace approveShipmentDispatch {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    carrierName: {
-      displayName: 'CarrierName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    coldChainRequired: {
-      displayName: 'ColdChainRequired';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -29,35 +29,17 @@ export namespace approveShipmentDispatch {
       nullable: false;
       type: 'timestamp';
     };
-    deliveredAt: {
-      displayName: 'DeliveredAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    destinationMarket: {
-      displayName: 'DestinationMarket';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    dispatchedAt: {
-      displayName: 'DispatchedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -71,11 +53,35 @@ export namespace approveShipmentDispatch {
       nullable: false;
       type: 'string';
     };
-    totalWeightKg: {
-      displayName: 'TotalWeightKg';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +98,32 @@ export namespace approveShipmentDispatch {
   };
 
   /**
-   * Approves a shipment order for dispatch to the primary market. Governor validates cold-chain requirements and quality clearance before approval.
+   * Record a verified crosswalk edge from ISIC-0163.
    */
   export interface Params {
-    readonly carrierName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly coldChainRequired?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly deliveredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly destinationMarket: ActionParam.PrimitiveType<'string'>;
-
-    readonly dispatchedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly totalWeightKg: ActionParam.PrimitiveType<'double'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace approveShipmentDispatch {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Approves a shipment order for dispatch to the primary market. Governor validates cold-chain requirements and quality clearance before approval.
+     * Record a verified crosswalk edge from ISIC-0163.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: approveShipmentDispatch.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<approveShipmentDispatch.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Approves a shipment order for dispatch to the primary market. Governor validates cold-chain requirements and quality clearance before approval.
+ * Record a verified crosswalk edge from ISIC-0163.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} carrierName
- * @param {ActionParam.PrimitiveType<"boolean">} [coldChainRequired]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [deliveredAt]
- * @param {ActionParam.PrimitiveType<"string">} destinationMarket
- * @param {ActionParam.PrimitiveType<"timestamp">} [dispatchedAt]
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} totalWeightKg
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface approveShipmentDispatch extends ActionDefinition<approveShipmentDispatch.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'approveShipmentDispatch';
-    description: 'Approves a shipment order for dispatch to the primary market. Governor validates cold-chain requirements and quality clearance before approval.';
-    displayName: 'Approve Shipment Dispatch';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISIC-0163.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      ShipmentOrder: {
+      Isic0163CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: approveShipmentDispatch.ParamsDefinition;
-    rid: 'ri.action.approve-shipment-dispatch';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'approve-shipment-dispatch';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: approveShipmentDispatch.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'approveShipmentDispatch';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'approve-shipment-dispatch';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const approveShipmentDispatch: approveShipmentDispatch = {
-  apiName: 'approveShipmentDispatch',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'approve-shipment-dispatch',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };
