@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CropLot } from './CropLot.js';
+import type { Isic0163ConceptNode } from './Isic0163ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace QualityConcern {
+export namespace Isic0163CrosswalkEdge {
   export type PropertyKeys =
-    | 'affectedLotCount'
-    | 'concernType'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'detectedAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isResolved'
-    | 'resolvedAt'
-    | 'severityLevel'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly affectedCropLot: $SingleLinkAccessor<CropLot>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic0163ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AffectedLotCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly affectedLotCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConcernType'
+     *   display name: 'ConceptNodeId'
      */
-    readonly concernType: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,21 +58,15 @@ export namespace QualityConcern {
     /**
      *   property status: active
      *
-     *   display name: 'DetectedAt'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly detectedAt: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -87,21 +82,33 @@ export namespace QualityConcern {
     /**
      *   property status: active
      *
-     *   display name: 'IsResolved'
+     *   display name: 'MappingRelation'
      */
-    readonly isResolved: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResolvedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly resolvedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeverityLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly severityLevel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace QualityConcern {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<QualityConcern, QualityConcern.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0163CrosswalkEdge, Isic0163CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof QualityConcern.Props = keyof QualityConcern.Props,
-  > = $Osdk.Instance<QualityConcern, OPTIONS, K>;
+    K extends keyof Isic0163CrosswalkEdge.Props = keyof Isic0163CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic0163CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof QualityConcern.Props = keyof QualityConcern.Props,
+    K extends keyof Isic0163CrosswalkEdge.Props = keyof Isic0163CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface QualityConcern extends $ObjectTypeDefinition {
+export interface Isic0163CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'QualityConcern';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic0163CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: QualityConcern.ObjectSet;
-    props: QualityConcern.Props;
-    linksType: QualityConcern.Links;
-    strictProps: QualityConcern.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'QualityConcern';
-    description: 'An escalated quality issue such as excess defect rate, pest infestation, or pesticide-residue exceedance.';
-    displayName: 'Quality Concern';
+    objectSet: Isic0163CrosswalkEdge.ObjectSet;
+    props: Isic0163CrosswalkEdge.Props;
+    linksType: Isic0163CrosswalkEdge.Links;
+    strictProps: Isic0163CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic0163CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-0163 concepts to external registries.';
+    displayName: 'ISIC-0163 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,30 @@ export interface QualityConcern extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      affectedCropLot: $ObjectMetadata.Link<CropLot, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic0163ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AffectedLotCount'
+       *   display name: 'CanonicalTargetId'
        */
-      affectedLotCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConcernType'
+       *   display name: 'ConceptNodeId'
        */
-      concernType: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,21 +193,15 @@ export interface QualityConcern extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DetectedAt'
+       *   display name: 'CrosswalkEdgeId'
        */
-      detectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +217,33 @@ export interface QualityConcern extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsResolved'
+       *   display name: 'MappingRelation'
        */
-      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResolvedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      resolvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeverityLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      severityLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface QualityConcern extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.QualityConcern';
+    rid: 'ri.Isic0163CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const QualityConcern = {
+export const Isic0163CrosswalkEdge = {
   type: 'object',
-  apiName: 'QualityConcern',
+  apiName: 'Isic0163CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.QualityConcern',
+    rid: 'ri.Isic0163CrosswalkEdge',
   },
-} satisfies QualityConcern & { internalDoNotUseMetadata: { rid: string } } as QualityConcern;
+} satisfies Isic0163CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic0163CrosswalkEdge;

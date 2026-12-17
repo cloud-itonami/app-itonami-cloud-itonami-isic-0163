@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcessingBatch } from './ProcessingBatch.js';
+import type { Isic0163SchemeEntry } from './Isic0163SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FacilityEquipment {
+export namespace Isic0163Receipt {
   export type PropertyKeys =
-    | 'calibrationValid'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
-    | 'equipmentType'
     | 'executionMode'
-    | 'facilityZone'
     | 'governanceStatus'
-    | 'lastMaintenanceDate'
-    | 'nextScheduledMaintenance'
-    | 'operationalStatus'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly associatedBatches: $SingleLinkAccessor<ProcessingBatch>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic0163SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CalibrationValid'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly calibrationValid: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,27 +58,9 @@ export namespace FacilityEquipment {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'EquipmentType'
-     */
-    readonly equipmentType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FacilityZone'
-     */
-    readonly facilityZone: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +70,39 @@ export namespace FacilityEquipment {
     /**
      *   property status: active
      *
-     *   display name: 'LastMaintenanceDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastMaintenanceDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NextScheduledMaintenance'
+     *   display name: 'ReceiptId'
      */
-    readonly nextScheduledMaintenance: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OperationalStatus'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operationalStatus: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace FacilityEquipment {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FacilityEquipment, FacilityEquipment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0163Receipt, Isic0163Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FacilityEquipment.Props = keyof FacilityEquipment.Props,
-  > = $Osdk.Instance<FacilityEquipment, OPTIONS, K>;
+    K extends keyof Isic0163Receipt.Props = keyof Isic0163Receipt.Props,
+  > = $Osdk.Instance<Isic0163Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FacilityEquipment.Props = keyof FacilityEquipment.Props,
+    K extends keyof Isic0163Receipt.Props = keyof Isic0163Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FacilityEquipment extends $ObjectTypeDefinition {
+export interface Isic0163Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FacilityEquipment';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic0163Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FacilityEquipment.ObjectSet;
-    props: FacilityEquipment.Props;
-    linksType: FacilityEquipment.Links;
-    strictProps: FacilityEquipment.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'FacilityEquipment';
-    description: 'A piece of post-harvest processing equipment (dryer, cleaner, grader, packing line) tracked for maintenance scheduling.';
-    displayName: 'Facility Equipment';
+    objectSet: Isic0163Receipt.ObjectSet;
+    props: Isic0163Receipt.Props;
+    linksType: Isic0163Receipt.Links;
+    strictProps: Isic0163Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic0163Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-0163.';
+    displayName: 'ISIC-0163 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface FacilityEquipment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      associatedBatches: $ObjectMetadata.Link<ProcessingBatch, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic0163SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CalibrationValid'
+       *   display name: 'CanonicalTargetId'
        */
-      calibrationValid: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,27 +193,9 @@ export interface FacilityEquipment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EquipmentType'
-       */
-      equipmentType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FacilityZone'
-       */
-      facilityZone: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +205,39 @@ export interface FacilityEquipment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastMaintenanceDate'
+       *   display name: 'OntologyVerificationState'
        */
-      lastMaintenanceDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NextScheduledMaintenance'
+       *   display name: 'ReceiptId'
        */
-      nextScheduledMaintenance: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationalStatus'
+       *   display name: 'RepositoryAnchorId'
        */
-      operationalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface FacilityEquipment extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.FacilityEquipment';
+    rid: 'ri.Isic0163Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FacilityEquipment = {
+export const Isic0163Receipt = {
   type: 'object',
-  apiName: 'FacilityEquipment',
+  apiName: 'Isic0163Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FacilityEquipment',
+    rid: 'ri.Isic0163Receipt',
   },
-} satisfies FacilityEquipment & { internalDoNotUseMetadata: { rid: string } } as FacilityEquipment;
+} satisfies Isic0163Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic0163Receipt;
